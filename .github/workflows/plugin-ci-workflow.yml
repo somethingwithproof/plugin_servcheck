@@ -205,11 +205,11 @@ jobs:
     - name: Run Pest Unit Tests
       run: |
         cd ${{ github.workspace }}/cacti
-        if [ -f plugins/servcheck/phpunit.xml ] && [ -d plugins/servcheck/tests/Security ]; then
+        if [ -f plugins/servcheck/phpunit.xml ] && [ -d plugins/servcheck/tests/security ]; then
           "$CACTI_PEST_BIN" --configuration=plugins/servcheck/phpunit.xml \
             --coverage-clover=plugins/servcheck/coverage/clover.xml
         else
-          echo "Skipping Pest tests: plugins/servcheck/phpunit.xml or tests/Security not present yet."
+          echo "Skipping Pest tests: plugins/servcheck/phpunit.xml or tests/security not present yet."
         fi
 
     # Whole-file coverage is meaningless here: most of the plugin only runs
